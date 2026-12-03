@@ -228,6 +228,11 @@ module.exports = newIo => {
       try {
         if ('queueId' in msg) {
           const { queueId } = msg
+          if (!Number.isInteger(queueId)) {
+            // prettier-ignore
+            logger.error(`socket join: malformed queueId: ${JSON.stringify(queueId)}`)
+            return
+          }
           const queuePromise = Queue.findOne({
             where: {
               id: queueId,
@@ -240,6 +245,8 @@ module.exports = newIo => {
           ])
           if (!queue) {
             // User tried to connect to a non-existent queue
+            // prettier-ignore
+            logger.error(`socket join: non-existent queueId: ${JSON.stringify(queueId)}`)
             return
           }
           const { courseId, isConfidential } = queue

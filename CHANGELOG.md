@@ -18,6 +18,9 @@ with the current semantic version and the next changes should go under a **[Next
 
 * Increase max length of location field to allow for Zoom links. ([@code-arman](https://github.com/code-arman) in [#335](https://github.com/illinois/queue/pull/335))
 
+## v2.0.1
+* Socket: Do not attempt to join non-integer queueId. (Security issue found by: [Santosh Kumar Puppala](https://github.com/Santoshkumarpuppala) Patched by: [@echuber2](https://github.com/echuber2))
+
 ## v2.0.0
 * Refactor authentication to support multiple logins and institutions. ([@nwalters512](https://github.com/nwalters512) in [#283](https://github.com/illinois/queue/pull/283))
 
